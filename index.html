@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discovery Brief — Family Values Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --fvg-deep: #3D2A5C;
+  --fvg-mid: #7A5A8F;
+  --fvg-mauve: #C9A0A8;
+  --fvg-pink: #E8C9D0;
+  --fvg-cream: #F2E4E0;
+  --ink: #1A1A1A;
+  --paper: #FAFAF7;
+  --line: #D8D4CC;
+  --muted: #6B6B6B;
+  --accent: #3D2A5C;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+/* Top brand bar */
+.brand-bar {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 14px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.tech-mark {
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.tech-mark span {
+  opacity: 0.5;
+  font-weight: 400;
+  margin-left: 8px;
+}
+
+.brand-meta {
+  opacity: 0.6;
+  font-size: 11px;
+}
+
+/* Document header */
+.doc-header {
+  padding: 60px 40px 40px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  text-align: center;
+}
+
+.doc-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.doc-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.doc-title em {
+  font-style: italic;
+  color: var(--fvg-deep);
+}
+
+.doc-subtitle {
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.doc-meta-row {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 28px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.doc-meta-row span strong {
+  color: var(--ink);
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+/* Two column layout */
+.workspace {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  min-height: 100vh;
+}
+
+@media (max-width: 900px) {
+  .workspace { grid-template-columns: 1fr; }
+}
+
+.form-column {
+  padding: 50px 50px 80px;
+  border-right: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.preview-column {
+  background: var(--cream, #F2E4E0);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 30px;
+}
+
+@media (max-width: 900px) {
+  .preview-column { position: static; height: auto; }
+  .form-column { border-right: none; border-bottom: 1px solid var(--line); }
+}
+
+/* Form sections */
+.section {
+  margin-bottom: 56px;
+  scroll-margin-top: 20px;
+}
+
+.section-num {
+  display: inline-block;
+  font-family: 'Fraunces', serif;
+  font-size: 48px;
+  font-weight: 300;
+  color: var(--fvg-mauve);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+
+.section-desc {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 28px;
+  max-width: 520px;
+}
+
+/* Form fields */
+.field {
+  margin-bottom: 24px;
+}
+
+.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.field-helper {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+  font-style: italic;
+}
+
+.field-input,
+.field-textarea,
+.field-select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 2px;
+}
+
+.field-input:focus,
+.field-textarea:focus,
+.field-select:focus {
+  outline: none;
+  border-color: var(--fvg-deep);
+  box-shadow: 0 0 0 3px rgba(61, 42, 92, 0.08);
+}
+
+.field-textarea {
+  min-height: 90px;
+  resize: vertical;
+  font-family: 'Inter', sans-serif;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 540px) {
+  .field-row { grid-template-columns: 1fr; }
+}
+
+/* Checkbox cards */
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 540px) {
+  .checkbox-grid { grid-template-columns: 1fr; }
+}
+
+.checkbox-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 2px;
+}
+
+.checkbox-card:hover {
+  border-color: var(--fvg-mid);
+}
+
+.checkbox-card input {
+  margin-top: 3px;
+  accent-color: var(--fvg-deep);
+}
+
+.checkbox-card.checked {
+  border-color: var(--fvg-deep);
+  background: rgba(61, 42, 92, 0.03);
+}
+
+.checkbox-card-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.checkbox-card-desc {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+/* Color picker */
+.color-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.color-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 80px;
+}
+
+.color-pick label {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.color-pick input[type="color"] {
+  width: 100%;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  cursor: pointer;
+  background: none;
+  padding: 2px;
+}
+
+.color-pick .hex-display {
+  font-size: 10px;
+  color: var(--muted);
+  font-family: 'Inter', monospace;
+}
+
+/* Radio toggle */
+.radio-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.radio-pill {
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  background: #fff;
+  cursor: pointer;
+  font-size: 13px;
+  border-radius: 999px;
+  transition: all 0.2s ease;
+}
+
+.radio-pill input { display: none; }
+
+.radio-pill.active {
+  background: var(--fvg-deep);
+  color: #fff;
+  border-color: var(--fvg-deep);
+}
+
+/* Submit */
+.submit-row {
+  margin-top: 60px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 18px 24px;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  border-radius: 2px;
+}
+
+.submit-btn:hover {
+  background: var(--fvg-deep);
+}
+
+.submit-note {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 12px;
+  font-style: italic;
+}
+
+/* SUCCESS STATE */
+.success-screen {
+  display: none;
+  text-align: center;
+  padding: 80px 40px;
+}
+
+.success-screen.show { display: block; }
+
+.success-screen h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 36px;
+  font-weight: 400;
+  margin-bottom: 16px;
+}
+
+.success-screen p {
+  color: var(--muted);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* ====== LIVE PREVIEW STYLES ====== */
+.preview-label {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.preview-frame {
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  transform-origin: top center;
+}
+
+.preview-browser-bar {
+  background: #ECECEC;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid #DDD;
+}
+
+.preview-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #CFCFCF;
+}
+
+.preview-dot.r { background: #FF6058; }
+.preview-dot.y { background: #FFBD30; }
+.preview-dot.g { background: #28CA42; }
+
+.preview-url {
+  margin-left: 12px;
+  font-size: 11px;
+  color: #999;
+  font-family: monospace;
+}
+
+.preview-site {
+  font-family: 'Inter', sans-serif;
+}
+
+/* preview header */
+.preview-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 28px;
+  background: #fff;
+  border-bottom: 1px solid #EEE;
+}
+
+.preview-logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.preview-logo-img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.preview-logo-text {
+  font-family: 'Fraunces', serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--preview-deep, #3D2A5C);
+}
+
+.preview-nav-links {
+  display: flex;
+  gap: 22px;
+  font-size: 12px;
+  color: #555;
+}
+
+.preview-nav-cta {
+  background: var(--preview-deep, #3D2A5C);
+  color: #fff;
+  padding: 8px 16px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 2px;
+  letter-spacing: 0.05em;
+}
+
+/* preview hero */
+.preview-hero {
+  padding: 60px 28px 50px;
+  background: linear-gradient(135deg, var(--preview-deep, #3D2A5C) 0%, var(--preview-mid, #7A5A8F) 50%, var(--preview-mauve, #C9A0A8) 100%);
+  color: #fff;
+  text-align: center;
+  position: relative;
+}
+
+.preview-hero-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  margin-bottom: 14px;
+}
+
+.preview-hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin-bottom: 14px;
+  max-width: 380px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.preview-hero h1 em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.preview-hero p {
+  font-size: 12px;
+  opacity: 0.9;
+  max-width: 360px;
+  margin: 0 auto 22px;
+  line-height: 1.5;
+}
+
+.preview-hero-cta {
+  display: inline-block;
+  background: #fff;
+  color: var(--preview-deep, #3D2A5C);
+  padding: 11px 22px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+
+/* preview services */
+.preview-services {
+  padding: 40px 28px;
+  background: #fff;
+}
+
+.preview-services-title {
+  text-align: center;
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: #1A1A1A;
+}
+
+.preview-services-sub {
+  text-align: center;
+  font-size: 11px;
+  color: #888;
+  margin-bottom: 28px;
+}
+
+.preview-service-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.preview-service-card {
+  background: #FAFAF7;
+  padding: 18px 16px;
+  border: 1px solid #EEE;
+  border-radius: 4px;
+  border-left: 3px solid var(--preview-deep, #3D2A5C);
+}
+
+.preview-service-icon {
+  width: 24px;
+  height: 24px;
+  background: var(--preview-mauve, #C9A0A8);
+  border-radius: 4px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--preview-deep, #3D2A5C);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.preview-service-name {
+  font-family: 'Fraunces', serif;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #1A1A1A;
+}
+
+.preview-service-blurb {
+  font-size: 10px;
+  color: #777;
+  line-height: 1.5;
+}
+
+/* preview about */
+.preview-about {
+  background: var(--preview-pink, #E8C9D0);
+  padding: 40px 28px;
+  text-align: center;
+}
+
+.preview-about-eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--preview-deep, #3D2A5C);
+  margin-bottom: 12px;
+}
+
+.preview-about h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #1A1A1A;
+  margin-bottom: 12px;
+  max-width: 360px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.preview-about p {
+  font-size: 11px;
+  color: #555;
+  line-height: 1.6;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+/* preview footer */
+.preview-footer {
+  background: #1A1A1A;
+  color: #fff;
+  padding: 30px 28px 24px;
+  text-align: center;
+}
+
+.preview-footer-logo {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.preview-footer-meta {
+  font-size: 10px;
+  opacity: 0.7;
+  line-height: 1.7;
+}
+
+.preview-footer-license {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #333;
+  font-size: 9px;
+  opacity: 0.5;
+  letter-spacing: 0.05em;
+}
+
+/* helpers */
+.update-pulse {
+  animation: pulse 0.4s ease;
+}
+
+@keyframes pulse {
+  0% { background: rgba(61, 42, 92, 0.12); }
+  100% { background: transparent; }
+}
+
+.file-upload-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.file-upload-row input[type="file"] {
+  flex: 1;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.thumb-preview {
+  width: 50px;
+  height: 50px;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 2px;
+  object-fit: contain;
+  padding: 4px;
+  display: none;
+}
+
+.thumb-preview.show { display: block; }
+
+/* Footer */
+.doc-footer {
+  text-align: center;
+  padding: 30px 40px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+</style>
+</head>
+<body>
+
+<!-- BRAND BAR -->
+<div class="brand-bar">
+  <div class="tech-mark">TECH SMART INC. <span>STRATEGY · DESIGN · BUILD</span></div>
+  <div class="brand-meta">Discovery Brief · 2026</div>
+</div>
+
+<!-- DOCUMENT HEADER -->
+<div class="doc-header">
+  <div class="doc-eyebrow">Prepared for Demisi Johnson · Family Values Group</div>
+  <h1 class="doc-title">A welcome brief from <em>Tech Smart Inc.</em></h1>
+  <p class="doc-subtitle">A short, guided conversation so we can build a digital home that does justice to the work you do for Tennessee families. As you answer, your future site begins to take shape on the right.</p>
+  <div class="doc-meta-row">
+    <span>For <strong>Family Values Group</strong></span>
+    <span>From <strong>Tech Smart Inc.</strong></span>
+    <span>Date <strong id="todayDate"></strong></span>
+  </div>
+</div>
+
+<!-- WORKSPACE -->
+<form id="briefForm" action="https://formspree.io/f/xaqkyjqr" method="POST">
+
+<div class="workspace">
+
+  <!-- ============ FORM COLUMN ============ -->
+  <div class="form-column">
+
+    <!-- SECTION 1: WHO YOU ARE -->
+    <div class="section">
+      <div class="section-num">01</div>
+      <h2 class="section-title">Who you are</h2>
+      <p class="section-desc">Confirm the details we already gathered, or correct anything that's changed.</p>
+
+      <div class="field">
+        <label class="field-label" for="contactName">Primary contact</label>
+        <input type="text" class="field-input" id="contactName" name="contact_name" value="Demisi Johnson" data-preview="none">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="field-label" for="contactTitle">Title (as licensed)</label>
+          <input type="text" class="field-input" id="contactTitle" name="contact_title" value="" placeholder="e.g. Licensed Insurance Producer, Owner" data-preview="none">
+          <span class="field-helper">"Interpersonal Relationships Manager" stays as your personal brand. We'd like your licensed title for credibility.</span>
+        </div>
+        <div class="field">
+          <label class="field-label" for="contactPhone">Direct phone</label>
+          <input type="tel" class="field-input" id="contactPhone" name="contact_phone" value="(731) 693-4739" data-preview="phone">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="field-label" for="contactEmail">Direct email</label>
+          <input type="email" class="field-input" id="contactEmail" name="contact_email" value="demisijohnson@familyvaluesgroup.com" data-preview="email">
+        </div>
+        <div class="field">
+          <label class="field-label" for="mainPhone">Agency main line</label>
+          <input type="tel" class="field-input" id="mainPhone" name="main_phone" value="(629) 243-7980" data-preview="none">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="businessName">Business legal name</label>
+        <input type="text" class="field-input" id="businessName" name="business_name" value="Family Values Group" data-preview="name">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="field-label" for="streetAddress">Street address</label>
+          <input type="text" class="field-input" id="streetAddress" name="street_address" placeholder="123 Main St" data-preview="none">
+          <span class="field-helper">Required for full state compliance.</span>
+        </div>
+        <div class="field">
+          <label class="field-label" for="cityState">City, State, ZIP</label>
+          <input type="text" class="field-input" id="cityState" name="city_state" value="Jackson, TN " data-preview="none">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="field-label" for="agencyLicense">TN agency license #</label>
+          <input type="text" class="field-input" id="agencyLicense" name="agency_license" placeholder="Your TN entity license" data-preview="license">
+        </div>
+        <div class="field">
+          <label class="field-label" for="npn">Your NPN</label>
+          <input type="text" class="field-input" id="npn" name="npn" placeholder="National Producer Number" data-preview="npn">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="otherStates">Other states you're licensed in</label>
+        <input type="text" class="field-input" id="otherStates" name="other_states" placeholder="e.g. None — TN only, or MS, KY, AL" data-preview="none">
+      </div>
+
+    </div>
+
+    <!-- SECTION 2: BRAND -->
+    <div class="section">
+      <div class="section-num">02</div>
+      <h2 class="section-title">Your brand</h2>
+      <p class="section-desc">We've pulled these colors from your business card. Adjust any you'd like to refine.</p>
+
+      <div class="field">
+        <label class="field-label">Logo upload</label>
+        <div class="file-upload-row">
+          <input type="file" id="logoUpload" accept="image/*" name="logo_file">
+          <img id="logoThumb" class="thumb-preview" alt="logo">
+        </div>
+        <span class="field-helper">Upload a higher-res version of your logo if you have one.</span>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Brand colors</label>
+        <div class="color-row">
+          <div class="color-pick">
+            <label>Primary</label>
+            <input type="color" id="colorDeep" name="color_deep" value="#3D2A5C" data-preview="color-deep">
+            <span class="hex-display" id="hexDeep">#3D2A5C</span>
+          </div>
+          <div class="color-pick">
+            <label>Secondary</label>
+            <input type="color" id="colorMid" name="color_mid" value="#7A5A8F" data-preview="color-mid">
+            <span class="hex-display" id="hexMid">#7A5A8F</span>
+          </div>
+          <div class="color-pick">
+            <label>Accent</label>
+            <input type="color" id="colorMauve" name="color_mauve" value="#C9A0A8" data-preview="color-mauve">
+            <span class="hex-display" id="hexMauve">#C9A0A8</span>
+          </div>
+          <div class="color-pick">
+            <label>Soft</label>
+            <input type="color" id="colorPink" name="color_pink" value="#E8C9D0" data-preview="color-pink">
+            <span class="hex-display" id="hexPink">#E8C9D0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Voice & tone</label>
+        <div class="radio-group" data-radio-group="tone">
+          <label class="radio-pill active"><input type="radio" name="tone" value="warm-conversational" checked> Warm & conversational</label>
+          <label class="radio-pill"><input type="radio" name="tone" value="trusted-traditional"> Trusted & traditional</label>
+          <label class="radio-pill"><input type="radio" name="tone" value="bold-direct"> Bold & direct</label>
+          <label class="radio-pill"><input type="radio" name="tone" value="elegant-refined"> Elegant & refined</label>
+        </div>
+        <span class="field-helper">This shapes the writing style across the site.</span>
+      </div>
+
+    </div>
+
+    <!-- SECTION 3: MESSAGE -->
+    <div class="section">
+      <div class="section-num">03</div>
+      <h2 class="section-title">Your message</h2>
+      <p class="section-desc">The words your future clients see first.</p>
+
+      <div class="field">
+        <label class="field-label" for="tagline">Tagline / headline</label>
+        <input type="text" class="field-input" id="tagline" name="tagline" value="Protecting Tennessee families with care that lasts." data-preview="tagline">
+        <span class="field-helper">Keep it under 10 words for impact.</span>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="subhead">Supporting line</label>
+        <input type="text" class="field-input" id="subhead" name="subhead" value="Independent insurance brokerage. Family-owned. Plain-English advice." data-preview="subhead">
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="aboutBlurb">About us — in your own words</label>
+        <textarea class="field-textarea" id="aboutBlurb" name="about_blurb" data-preview="about">Founded in 2021 by Demisi Johnson and her son Chancellor, Family Values Group is rooted in Jackson, Tennessee. We help families find protection that fits — not the other way around.</textarea>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="whoServe">Who do you serve best?</label>
+        <textarea class="field-textarea" id="whoServe" name="who_serve" placeholder="e.g. Tennessee families, small business owners, seniors planning for final expense..." data-preview="none"></textarea>
+      </div>
+
+    </div>
+
+    <!-- SECTION 4: OFFERINGS -->
+    <div class="section">
+      <div class="section-num">04</div>
+      <h2 class="section-title">Your offerings</h2>
+      <p class="section-desc">Check the lines you want featured on the new site. Uncheck anything you no longer write.</p>
+
+      <div class="checkbox-grid">
+        <label class="checkbox-card checked">
+          <input type="checkbox" name="offering" value="Final Expense" checked data-offering="Final Expense" data-blurb="Affordable lifelong coverage to handle funeral and end-of-life costs.">
+          <div>
+            <span class="checkbox-card-label">Final Expense Life</span>
+            <span class="checkbox-card-desc">Funeral & end-of-life coverage</span>
+          </div>
+        </label>
+        <label class="checkbox-card checked">
+          <input type="checkbox" name="offering" value="Term Life" checked data-offering="Term Life" data-blurb="High coverage at low cost for the years that matter most.">
+          <div>
+            <span class="checkbox-card-label">Term Life</span>
+            <span class="checkbox-card-desc">10–30 year level term</span>
+          </div>
+        </label>
+        <label class="checkbox-card checked">
+          <input type="checkbox" name="offering" value="Universal Life" checked data-offering="Universal Life" data-blurb="Flexible lifelong protection with adjustable premiums and cash value.">
+          <div>
+            <span class="checkbox-card-label">Universal Life</span>
+            <span class="checkbox-card-desc">Permanent w/ cash value</span>
+          </div>
+        </label>
+        <label class="checkbox-card checked">
+          <input type="checkbox" name="offering" value="Home" checked data-offering="Home" data-blurb="Protect your home, possessions, and peace of mind.">
+          <div>
+            <span class="checkbox-card-label">Home Insurance</span>
+            <span class="checkbox-card-desc">Homeowners & dwelling</span>
+          </div>
+        </label>
+        <label class="checkbox-card checked">
+          <input type="checkbox" name="offering" value="Auto" checked data-offering="Auto" data-blurb="Coverage built around your life, not a generic quote engine.">
+          <div>
+            <span class="checkbox-card-label">Auto Insurance</span>
+            <span class="checkbox-card-desc">Personal auto & cycles</span>
+          </div>
+        </label>
+        <label class="checkbox-card checked">
+          <input type="checkbox" name="offering" value="Business" checked data-offering="Business" data-blurb="Property, liability, and team coverage for Tennessee small businesses.">
+          <div>
+            <span class="checkbox-card-label">Business Insurance</span>
+            <span class="checkbox-card-desc">Commercial lines</span>
+          </div>
+        </label>
+        <label class="checkbox-card">
+          <input type="checkbox" name="offering" value="Legal Protection" data-offering="Legal Protection" data-blurb="Access to attorneys and legal services for everyday situations.">
+          <div>
+            <span class="checkbox-card-label">Legal Protection</span>
+            <span class="checkbox-card-desc">Membership plan</span>
+          </div>
+        </label>
+        <label class="checkbox-card">
+          <input type="checkbox" name="offering" value="Identity Protection" data-offering="Identity Protection" data-blurb="Monitoring and restoration for identity theft.">
+          <div>
+            <span class="checkbox-card-label">Identity Protection</span>
+            <span class="checkbox-card-desc">Monitoring & restoration</span>
+          </div>
+        </label>
+        <label class="checkbox-card">
+          <input type="checkbox" name="offering" value="Annuities" data-offering="Annuities" data-blurb="Retirement income strategies with guaranteed elements.">
+          <div>
+            <span class="checkbox-card-label">Annuities</span>
+            <span class="checkbox-card-desc">Retirement income</span>
+          </div>
+        </label>
+        <label class="checkbox-card">
+          <input type="checkbox" name="offering" value="Health" data-offering="Health" data-blurb="Individual, family, and supplemental health plans.">
+          <div>
+            <span class="checkbox-card-label">Health Insurance</span>
+            <span class="checkbox-card-desc">Individual & family</span>
+          </div>
+        </label>
+      </div>
+
+      <div class="field" style="margin-top: 20px;">
+        <label class="field-label" for="featuredOffering">Which offering brings in the most business?</label>
+        <select class="field-select" id="featuredOffering" name="featured_offering">
+          <option value="Final Expense">Final Expense</option>
+          <option value="Term Life">Term Life</option>
+          <option value="Universal Life">Universal Life</option>
+          <option value="Home">Home</option>
+          <option value="Auto">Auto</option>
+          <option value="Business">Business</option>
+          <option value="Other">Other / Mixed</option>
+        </select>
+        <span class="field-helper">We'll position your strongest line first.</span>
+      </div>
+
+    </div>
+
+    <!-- SECTION 5: GOALS -->
+    <div class="section">
+      <div class="section-num">05</div>
+      <h2 class="section-title">Your goals for the site</h2>
+      <p class="section-desc">What does success look like in 90 days?</p>
+
+      <div class="field">
+        <label class="field-label">What should the site do, first and foremost?</label>
+        <div class="radio-group" data-radio-group="goal">
+          <label class="radio-pill active"><input type="radio" name="primary_goal" value="quote-requests" checked> Generate quote requests</label>
+          <label class="radio-pill"><input type="radio" name="primary_goal" value="phone-calls"> Drive phone calls</label>
+          <label class="radio-pill"><input type="radio" name="primary_goal" value="appointments"> Book appointments</label>
+          <label class="radio-pill"><input type="radio" name="primary_goal" value="recruit-agents"> Recruit new agents</label>
+          <label class="radio-pill"><input type="radio" name="primary_goal" value="educate"> Educate visitors</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="painPoints">What frustrates you about your current site?</label>
+        <textarea class="field-textarea" id="painPoints" name="pain_points" placeholder="Be honest — this is where we start the rebuild."></textarea>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="aspirations">If we got this perfect, what would change for your business?</label>
+        <textarea class="field-textarea" id="aspirations" name="aspirations" placeholder="More calls? Better quality leads? Easier handoff to new agents?"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="referenceSites">Websites you admire (optional)</label>
+        <input type="text" class="field-input" id="referenceSites" name="reference_sites" placeholder="Paste any URLs that catch your eye">
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="notes">Anything else we should know?</label>
+        <textarea class="field-textarea" id="notes" name="notes" placeholder="Stories, milestones, awards, partnerships, things off-limits..."></textarea>
+      </div>
+
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="submit-row">
+      <button type="submit" class="submit-btn">Submit Brief to Tech Smart Inc.</button>
+      <p class="submit-note">Your responses are sent securely to Eric Armstrong at Tech Smart Inc. We'll be in touch within 48 hours with next steps.</p>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success-screen" id="successScreen">
+      <h2>Thank you, Demisi.</h2>
+      <p>Your brief is on its way to Tech Smart Inc. Eric will reach out within 48 hours with the next steps and a first look at the new site.</p>
+    </div>
+
+  </div>
+
+  <!-- ============ PREVIEW COLUMN ============ -->
+  <div class="preview-column">
+
+    <div class="preview-label">Live Preview · Your Future Homepage</div>
+
+    <div class="preview-frame" id="previewFrame">
+      <div class="preview-browser-bar">
+        <div class="preview-dot r"></div>
+        <div class="preview-dot y"></div>
+        <div class="preview-dot g"></div>
+        <div class="preview-url">familyvaluesgroup.com</div>
+      </div>
+
+      <div class="preview-site">
+
+        <!-- NAV -->
+        <div class="preview-nav">
+          <div class="preview-logo-wrap">
+            <img id="previewLogo" class="preview-logo-img" alt="" style="display:none;">
+            <span class="preview-logo-text" id="previewName">Family Values Group</span>
+          </div>
+          <div class="preview-nav-links">
+            <span>About</span>
+            <span>Coverage</span>
+            <span>Contact</span>
+          </div>
+          <span class="preview-nav-cta">Get a Quote</span>
+        </div>
+
+        <!-- HERO -->
+        <div class="preview-hero" id="previewHero">
+          <div class="preview-hero-eyebrow">Family-Owned · Jackson, TN</div>
+          <h1 id="previewTagline">Protecting Tennessee families with care that lasts.</h1>
+          <p id="previewSubhead">Independent insurance brokerage. Family-owned. Plain-English advice.</p>
+          <span class="preview-hero-cta">Get a Free Quote</span>
+        </div>
+
+        <!-- SERVICES -->
+        <div class="preview-services">
+          <div class="preview-services-title">Coverage we offer</div>
+          <div class="preview-services-sub">Selected by what you actually write</div>
+          <div class="preview-service-grid" id="previewServices">
+            <!-- populated by JS -->
+          </div>
+        </div>
+
+        <!-- ABOUT -->
+        <div class="preview-about" id="previewAbout">
+          <div class="preview-about-eyebrow">Our Story</div>
+          <h2>Rooted in Jackson. Built on relationships.</h2>
+          <p id="previewAboutBlurb">Founded in 2021 by Demisi Johnson and her son Chancellor, Family Values Group is rooted in Jackson, Tennessee. We help families find protection that fits — not the other way around.</p>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="preview-footer">
+          <div class="preview-footer-logo" id="previewFooterName">Family Values Group</div>
+          <div class="preview-footer-meta">
+            <div id="previewFooterPhone">(731) 693-4739</div>
+            <div id="previewFooterEmail">demisijohnson@familyvaluesgroup.com</div>
+            <div>Jackson, Tennessee</div>
+          </div>
+          <div class="preview-footer-license" id="previewFooterLicense">
+            Licensed in Tennessee · TN License # __________ · NPN __________<br>
+            © 2026 Family Values Group. All Rights Reserved.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+</form>
+
+<div class="doc-footer">
+  Prepared by Tech Smart Inc. · Strategy, Design, Build · Confidential
+</div>
+
+<script>
+// ============ DATE ============
+document.getElementById('todayDate').textContent = new Date().toLocaleDateString('en-US', {
+  year: 'numeric', month: 'long', day: 'numeric'
+});
+
+// ============ LIVE TEXT BINDINGS ============
+function bindText(inputId, previewId) {
+  const input = document.getElementById(inputId);
+  const preview = document.getElementById(previewId);
+  if (!input || !preview) return;
+  input.addEventListener('input', () => {
+    preview.textContent = input.value || preview.dataset.fallback || preview.textContent;
+    pulse(preview);
+  });
+}
+
+bindText('businessName', 'previewName');
+bindText('businessName', 'previewFooterName');
+bindText('tagline', 'previewTagline');
+bindText('subhead', 'previewSubhead');
+bindText('aboutBlurb', 'previewAboutBlurb');
+bindText('contactPhone', 'previewFooterPhone');
+bindText('contactEmail', 'previewFooterEmail');
+
+// ============ LICENSE LINE ============
+function updateLicense() {
+  const license = document.getElementById('agencyLicense').value || '__________';
+  const npn = document.getElementById('npn').value || '__________';
+  const states = document.getElementById('otherStates').value;
+  let licensedIn = 'Tennessee';
+  if (states && states.toLowerCase().indexOf('none') === -1 && states.trim().length > 2) {
+    licensedIn = 'Tennessee, ' + states;
+  }
+  document.getElementById('previewFooterLicense').innerHTML =
+    `Licensed in ${licensedIn} · TN License # ${license} · NPN ${npn}<br>© 2026 ${document.getElementById('businessName').value || 'Family Values Group'}. All Rights Reserved.`;
+}
+['agencyLicense', 'npn', 'otherStates', 'businessName'].forEach(id => {
+  document.getElementById(id).addEventListener('input', updateLicense);
+});
+
+// ============ COLOR BINDINGS ============
+function bindColor(inputId, varName, hexDisplayId) {
+  const input = document.getElementById(inputId);
+  const hex = document.getElementById(hexDisplayId);
+  input.addEventListener('input', () => {
+    document.documentElement.style.setProperty(varName, input.value);
+    // Also set on the preview hero/services for stylesheet variables
+    document.getElementById('previewFrame').style.setProperty(varName, input.value);
+    hex.textContent = input.value.toUpperCase();
+    pulse(document.getElementById('previewHero'));
+  });
+}
+
+bindColor('colorDeep', '--preview-deep', 'hexDeep');
+bindColor('colorMid', '--preview-mid', 'hexMid');
+bindColor('colorMauve', '--preview-mauve', 'hexMauve');
+bindColor('colorPink', '--preview-pink', 'hexPink');
+
+// Initial CSS var setting
+document.getElementById('previewFrame').style.setProperty('--preview-deep', '#3D2A5C');
+document.getElementById('previewFrame').style.setProperty('--preview-mid', '#7A5A8F');
+document.getElementById('previewFrame').style.setProperty('--preview-mauve', '#C9A0A8');
+document.getElementById('previewFrame').style.setProperty('--preview-pink', '#E8C9D0');
+
+// ============ LOGO UPLOAD ============
+document.getElementById('logoUpload').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const thumb = document.getElementById('logoThumb');
+    const previewLogo = document.getElementById('previewLogo');
+    thumb.src = ev.target.result;
+    thumb.classList.add('show');
+    previewLogo.src = ev.target.result;
+    previewLogo.style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+});
+
+// ============ CHECKBOXES ============
+const serviceBlurbs = {
+  'Final Expense': { icon: 'F', blurb: 'Affordable lifelong coverage for funeral and end-of-life costs.' },
+  'Term Life': { icon: 'T', blurb: 'High coverage at low cost for the years that matter most.' },
+  'Universal Life': { icon: 'U', blurb: 'Flexible lifelong protection with adjustable premiums.' },
+  'Home': { icon: 'H', blurb: 'Protect your home, possessions, and peace of mind.' },
+  'Auto': { icon: 'A', blurb: 'Coverage built around your life, not a quote engine.' },
+  'Business': { icon: 'B', blurb: 'Property, liability, and team coverage for TN small business.' },
+  'Legal Protection': { icon: 'L', blurb: 'Access to attorneys for everyday legal needs.' },
+  'Identity Protection': { icon: 'I', blurb: 'Monitoring and restoration for identity theft.' },
+  'Annuities': { icon: 'AN', blurb: 'Retirement income strategies for the long haul.' },
+  'Health': { icon: 'HE', blurb: 'Individual, family, and supplemental health plans.' }
+};
+
+function renderServices() {
+  const checked = document.querySelectorAll('input[name="offering"]:checked');
+  const grid = document.getElementById('previewServices');
+  grid.innerHTML = '';
+  checked.forEach(cb => {
+    const name = cb.value;
+    const info = serviceBlurbs[name] || { icon: '·', blurb: '' };
+    const card = document.createElement('div');
+    card.className = 'preview-service-card';
+    card.innerHTML = `
+      <div class="preview-service-icon">${info.icon}</div>
+      <div class="preview-service-name">${name}</div>
+      <div class="preview-service-blurb">${info.blurb}</div>
+    `;
+    grid.appendChild(card);
+  });
+  pulse(grid);
+}
+
+document.querySelectorAll('input[name="offering"]').forEach(cb => {
+  cb.addEventListener('change', () => {
+    cb.closest('.checkbox-card').classList.toggle('checked', cb.checked);
+    renderServices();
+  });
+});
+
+renderServices();
+
+// ============ RADIO PILLS ============
+document.querySelectorAll('[data-radio-group]').forEach(group => {
+  group.querySelectorAll('.radio-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      group.querySelectorAll('.radio-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      pill.querySelector('input').checked = true;
+    });
+  });
+});
+
+// ============ PULSE EFFECT ============
+function pulse(el) {
+  if (!el) return;
+  el.classList.remove('update-pulse');
+  void el.offsetWidth;
+  el.classList.add('update-pulse');
+}
+
+// ============ FORM SUBMIT (Formspree AJAX) ============
+document.getElementById('briefForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const formData = new FormData(form);
+
+  // Capture checked offerings as comma list
+  const offerings = Array.from(document.querySelectorAll('input[name="offering"]:checked')).map(c => c.value).join(', ');
+  formData.set('offerings_selected', offerings);
+
+  // Capture color hex codes (already in form, but ensure they're labeled clearly)
+  // Capture current preview state for Eric's reference
+  formData.set('_subject', 'New Discovery Brief: Family Values Group (Demisi Johnson)');
+
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST',
+      body: formData,
+      headers: { 'Accept': 'application/json' }
+    });
+    if (response.ok) {
+      form.style.display = 'none';
+      document.getElementById('successScreen').classList.add('show');
+      document.getElementById('successScreen').scrollIntoView({ behavior: 'smooth' });
+    } else {
+      alert('There was an issue submitting. Please try again or email eric directly.');
+    }
+  } catch (err) {
+    alert('Network error. Please try again.');
+  }
+});
+
+// ============ INIT ============
+updateLicense();
+</script>
+
+</body>
+</html>
