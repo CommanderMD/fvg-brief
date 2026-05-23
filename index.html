@@ -729,6 +729,82 @@ body {
 
 .thumb-preview.show { display: block; }
 
+/* FULL-PAGE SUCCESS OVERLAY */
+.success-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, var(--fvg-deep) 0%, var(--fvg-mid) 50%, var(--fvg-mauve) 100%);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  animation: fadeIn 0.5s ease;
+}
+
+.success-overlay.show { display: flex; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.success-inner {
+  text-align: center;
+  color: #fff;
+  max-width: 520px;
+  animation: riseUp 0.6s ease;
+}
+
+@keyframes riseUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.success-check {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  border: 2px solid rgba(255,255,255,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  margin: 0 auto 28px;
+  color: #fff;
+}
+
+.success-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  margin-bottom: 16px;
+}
+
+.success-inner h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 44px;
+  font-weight: 400;
+  margin-bottom: 18px;
+  line-height: 1.1;
+}
+
+.success-inner p {
+  font-size: 16px;
+  line-height: 1.6;
+  opacity: 0.92;
+  margin-bottom: 36px;
+}
+
+.success-mark {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  opacity: 0.7;
+}
+
 /* Footer */
 .doc-footer {
   text-align: center;
@@ -1062,12 +1138,6 @@ body {
       <p class="submit-note">Your responses are sent securely to Eric Armstrong at Tech Smart Inc. We'll be in touch within 48 hours with next steps.</p>
     </div>
 
-    <!-- SUCCESS -->
-    <div class="success-screen" id="successScreen">
-      <h2>Thank you, Demisi.</h2>
-      <p>Your brief is on its way to Tech Smart Inc. Eric will reach out within 48 hours with the next steps and a first look at the new site.</p>
-    </div>
-
   </div>
 
   <!-- ============ PREVIEW COLUMN ============ -->
@@ -1145,6 +1215,17 @@ body {
 </div>
 
 </form>
+
+<!-- FULL-PAGE SUCCESS OVERLAY -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-inner">
+    <div class="success-check">✓</div>
+    <div class="success-eyebrow">Brief Received</div>
+    <h2>Thank you, <span id="successName">Demisi</span>.</h2>
+    <p>Your brief is on its way to Tech Smart Inc. Eric Armstrong will reach out within 48 hours with the next steps and a first look at your new site.</p>
+    <div class="success-mark">TECH SMART INC.</div>
+  </div>
+</div>
 
 <div class="doc-footer">
   Prepared by Tech Smart Inc. · Strategy, Design, Build · Confidential
@@ -1313,9 +1394,12 @@ document.getElementById('briefForm').addEventListener('submit', async (e) => {
       headers: { 'Accept': 'application/json' }
     });
     if (response.ok) {
-      form.style.display = 'none';
-      document.getElementById('successScreen').classList.add('show');
-      document.getElementById('successScreen').scrollIntoView({ behavior: 'smooth' });
+      // Personalize thank-you with the contact's first name
+      const fullName = (document.getElementById('contactName').value || 'there').trim();
+      const firstName = fullName.split(' ')[0] || fullName;
+      document.getElementById('successName').textContent = firstName;
+      document.getElementById('successOverlay').classList.add('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       alert('There was an issue submitting. Please try again or email eric directly.');
     }
